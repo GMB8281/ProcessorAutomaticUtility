@@ -70,7 +70,7 @@ The provided systemd unit is written for this path.
 
 ## Install
 
-From the root of your repository:
+From the root of cloned repository:
 
 ```bash
 sudo mkdir -p /opt/ProcessorAutomaticUtility
