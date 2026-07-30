@@ -1,0 +1,23 @@
+[Unit]
+Description=Processor Automatic Utility (BC-250 core unlock + VRAM)
+After=systemd-udevd.service local-fs.target
+Before=multi-user.target
+ConditionPathExists=/opt/ProcessorAutomaticUtility/scripts/run.sh
+ConditionPathExists=/opt/ProcessorAutomaticUtility/binaries/bc250memcfg
+ConditionPathExists=/sys/bus/pci/devices/0000:00:00.0/config
+
+[Service]
+Type=oneshot
+User=root
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+WorkingDirectory=/opt/ProcessorAutomaticUtility/binaries
+ExecStart=/opt/ProcessorAutomaticUtility/scripts/run.sh
+TimeoutStartSec=120
+RemainAfterExit=yes
+Restart=no
+StandardOutput=null
+StandardError=journal
+SyslogIdentifier=processor-automatic-utility
+
+[Install]
+WantedBy=multi-user.target
