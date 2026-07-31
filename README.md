@@ -279,3 +279,10 @@ Output:
 ```text
 16
 ```
+
+## Useful links
+
+https://github.com/fanoush/bc250_memcfg
+https://github.com/rw-r-r-0644/bc250-core-unlock
+
+---
